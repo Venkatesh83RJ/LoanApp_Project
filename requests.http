@@ -1,0 +1,66 @@
+### Health check
+GET http://localhost:8080/actuator/health
+
+### Register a customer
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Demo Customer",
+  "email": "customer@example.com",
+  "password": "StrongPass!12345"
+}
+
+### Login as customer
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "StrongPass!12345"
+}
+
+### Create a loan (replace ACCESS_TOKEN)
+POST http://localhost:8080/api/v1/loans
+Authorization: Bearer ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "amount": 250000.00,
+  "termMonths": 36,
+  "purpose": "Home renovation"
+}
+
+### List my loans (replace ACCESS_TOKEN)
+GET http://localhost:8080/api/v1/loans
+Authorization: Bearer ACCESS_TOKEN
+
+### Refresh tokens
+POST http://localhost:8080/api/v1/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "REFRESH_TOKEN"
+}
+
+### Login as bootstrap admin (credentials come from .env)
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Admin!ChangeMe12345"
+}
+
+### Admin list all loans (replace ADMIN_ACCESS_TOKEN)
+GET http://localhost:8080/api/v1/admin/loans
+Authorization: Bearer ADMIN_ACCESS_TOKEN
+
+### Admin changes loan status
+PATCH http://localhost:8080/api/v1/admin/loans/LOAN_UUID/status
+Authorization: Bearer ADMIN_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "status": "UNDER_REVIEW"
+}
